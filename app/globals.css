@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Markdown ("prose") styling without the typography plugin */
+.md h1 { @apply text-2xl font-bold mt-6 mb-3; }
+.md h2 { @apply text-xl font-bold mt-6 mb-2; }
+.md h3 { @apply text-lg font-semibold mt-5 mb-2; }
+.md p { @apply my-3 leading-7; }
+.md ul { @apply my-3 list-disc pl-6 space-y-1; }
+.md ol { @apply my-3 list-decimal pl-6 space-y-1; }
+.md a { @apply text-brand-600 underline underline-offset-2; }
+.md blockquote { @apply border-l-4 border-brand-300 bg-brand-50 px-4 py-2 my-4 rounded-r text-slate-700; }
+.md code { @apply font-mono text-[0.85em] bg-slate-100 text-rose-600 rounded px-1 py-0.5; }
+.md pre { @apply my-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm; }
+.md pre code { @apply bg-transparent text-slate-100 p-0; }
+.md table { @apply my-4 w-full border-collapse text-sm; }
+.md th, .md td { @apply border border-slate-200 px-3 py-2 text-left; }
+.md th { @apply bg-slate-100 font-semibold; }
+.md hr { @apply my-6 border-slate-200; }
+.md strong { @apply font-semibold; }
+
+/* Slightly tighter markdown for the chat bubbles */
+.md-chat p { @apply my-2 leading-6; }
+.md-chat pre { @apply my-2; }
+.md-chat h1, .md-chat h2, .md-chat h3 { @apply mt-3 mb-1; }
