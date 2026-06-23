@@ -16,7 +16,7 @@ export function Navbar() {
           <Link href="/tracks" className="rounded px-2 py-1 hover:text-brand-700">
             Tracks
           </Link>
-          <Link href="/tracks/career" className="rounded px-2 py-1 hover:text-brand-700">
+          <Link href="/jobs" className="rounded px-2 py-1 hover:text-brand-700">
             Jobs
           </Link>
           <Link

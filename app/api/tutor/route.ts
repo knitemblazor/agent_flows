@@ -27,6 +27,14 @@ If asked about lesson context, you may be given the current lesson title — tai
 
 type ClientMessage = { role: "user" | "assistant"; content: string };
 
+interface TutorRequest {
+  messages?: ClientMessage[];
+  /** a phrase describing what the learner is focused on, e.g. the lesson "X" or the career "Y" */
+  context?: string;
+  /** legacy field; treated as context */
+  lessonTitle?: string;
+}
+
 export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return new Response(
@@ -38,7 +46,7 @@ export async function POST(req: Request) {
     );
   }
 
-  let body: { messages?: ClientMessage[]; lessonTitle?: string };
+  let body: TutorRequest;
   try {
     body = await req.json();
   } catch {
@@ -59,8 +67,9 @@ export async function POST(req: Request) {
     });
   }
 
-  const system = body.lessonTitle
-    ? `${SYSTEM_PROMPT}\n\nThe learner is currently on the lesson: "${body.lessonTitle}".`
+  const context = body.context ?? body.lessonTitle;
+  const system = context
+    ? `${SYSTEM_PROMPT}\n\nThe learner is currently focused on: ${context}. Tailor your help accordingly.`
     : SYSTEM_PROMPT;
 
   const client = new Anthropic();

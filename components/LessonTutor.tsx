@@ -25,7 +25,8 @@ export function LessonTutor({ lessonTitle }: { lessonTitle: string }) {
       {open && (
         <div className="mt-4">
           <TutorChat
-            lessonTitle={lessonTitle}
+            context={`the lesson "${lessonTitle}"`}
+            contextLabel={`the lesson “${lessonTitle}”`}
             compact
             suggestions={[
               `Explain "${lessonTitle}" more simply`,

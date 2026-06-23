@@ -13,11 +13,15 @@ const DEFAULT_SUGGESTIONS = [
 ];
 
 export function TutorChat({
-  lessonTitle,
+  context,
+  contextLabel,
   suggestions = DEFAULT_SUGGESTIONS,
   compact = false,
 }: {
-  lessonTitle?: string;
+  /** phrase sent to the model, e.g. `the lesson "X"` or `the career "Y"` */
+  context?: string;
+  /** short label shown in the empty state */
+  contextLabel?: string;
   suggestions?: string[];
   compact?: boolean;
 }) {
@@ -43,7 +47,7 @@ export function TutorChat({
       const res = await fetch("/api/tutor", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: history, lessonTitle }),
+        body: JSON.stringify({ messages: history, context }),
       });
 
       if (!res.ok || !res.body) {
@@ -103,12 +107,10 @@ export function TutorChat({
             <p className="mt-2 max-w-sm text-sm text-slate-500">
               Hi, I’m <strong>Mentor</strong>. Ask me to explain a concept, quiz
               you, review your resume, or plan your learning path.
-              {lessonTitle && (
+              {contextLabel && (
                 <>
                   <br />
-                  <span className="text-slate-400">
-                    Context: “{lessonTitle}”
-                  </span>
+                  <span className="text-slate-400">Context: {contextLabel}</span>
                 </>
               )}
             </p>
